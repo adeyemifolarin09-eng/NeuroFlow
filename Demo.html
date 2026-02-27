@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroflow · AI · 3x faster</title>
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.6.0"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f9fe;
+            color: #1a1f3b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            background: linear-gradient(145deg, #3340f5, #7a4cf5);
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 20px -7px #3b3ef5;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #191e42, #3e42f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2f3557;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #3b3ef5; }
+
+        .btn-outline {
+            border: 1.5px solid #cdd6f0;
+            background: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1f2552;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #3b3ef5;
+            color: #3b3ef5;
+            background: #f1f4ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3345f5, #684ef0);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 15px 28px -12px #3b3ef5;
+            transition: 0.15s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 20px 32px -10px #3b3ef5; }
+
+        /* Hero section with AI panel */
+        .hero {
+            padding: 1.5rem 0 4rem 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 380px;
+        }
+
+        .badge {
+            background: #e9edff;
+            color: #2c3df0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccd6ff;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(145deg, #2633cf, #8545f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: #374151;
+            max-width: 540px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .stat-item h3 { font-size: 2rem; font-weight: 700; color: #141938; }
+        .stat-item p { color: #4a527a; font-weight: 500; }
+
+        /* THE AI PANEL — fully functional and responsive */
+        .ai-panel {
+            flex: 1 1 520px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 40px 60px -20px rgba(25, 35, 100, 0.3);
+            border-radius: 40px;
+            padding: 2rem 1.8rem;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #18c07a;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(24,192,122,0.2);
+        }
+        .ai-header span { font-weight: 600; color: #151d4b; }
+        .ai-badge {
+            margin-left: auto;
+            background: #eef2ff;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #3340f0;
+        }
+
+        .chat-window {
+            background: #fbfdff;
+            border-radius: 28px;
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: 1px solid #e8edff;
+            box-shadow: inset 0 2px 4px #ffffff, 0 6px 14px #dfe7fa;
+            margin-bottom: 1.3rem;
+        }
+
+        .messages {
+            min-height: 240px;
+            max-height: 280px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-right: 0.4rem;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.7rem;
+            align-items: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .avatar-ai {
+            background: linear-gradient(145deg, #3345f5, #7851f0);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px #c5cef5;
+        }
+
+        .avatar-user {
+            background: #29305c;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .bubble {
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 24px 24px 24px 8px;
+            box-shadow: 0 5px 16px #dce3fc;
+            max-width: 80%;
+            color: #131b3c;
+            font-size: 0.95rem;
+            border: 1px solid #ffffff;
+        }
+
+        .user-message .bubble {
+            background: #3345f5;
+            color: white;
+            border-radius: 24px 24px 8px 24px;
+            box-shadow: 0 8px 18px #a0b0fa;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 0.3rem;
+            padding: 0.7rem 1.2rem;
+            background: #f0f3fd;
+            border-radius: 40px;
+            width: fit-content;
+            margin-top: 0.3rem;
+        }
+
+        .typing-indicator span {
+            width: 8px; height: 8px;
+            background: #6b7cf0;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: blink 1.2s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%,100%{ opacity: 0.3; } 50%{ opacity: 1; } }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 120px;
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            border: 1px solid #e0e7ff;
+            margin-top: 1rem;
+            box-shadow: 0 6px 18px #e2eafe;
+        }
+
+        .input-area input {
+            flex: 1;
+            border: none;
+            padding: 0.9rem 0;
+            font-size: 0.95rem;
+            background: transparent;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-area button {
+            background: linear-gradient(145deg, #3345f5, #684ef0);
+            border: none;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 14px #b2bdfa;
+            transition: 0.1s;
+        }
+        .input-area button:hover { background: #3345f5; transform: scale(1.02); }
+        .input-area button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.2rem;
+        }
+        .suggestion-chip {
+            background: #edf2ff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1f2b7a;
+            border: 1px solid #d6dfff;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .suggestion-chip:hover { background: #dfe7ff; border-color: #a6b5f5; }
+
+        .insight-banner {
+            background: #f1f5ff;
+            border-radius: 16px;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            border: 1px solid #cddafe;
+            margin-top: 1rem;
+        }
+        .insight-banner i { color: #3d4ef0; font-size: 1.1rem; }
+        .insight-banner span { font-weight: 500; color: #121b4e; }
+
+        /* features */
+        .features {
+            padding: 3rem 0 5rem;
+        }
+        .features h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 32px;
+            border: 1px solid #edf2ff;
+            box-shadow: 0 18px 36px -18px #b0bedd;
+        }
+        .feature-card i { font-size: 2rem; color: #3345f5; margin-bottom: 1rem; }
+        .feature-card h3 { font-weight: 600; margin-bottom: 0.5rem; }
+        .feature-card p { color: #405177; }
+
+        footer {
+            border-top: 1px solid #e3eaff;
+            padding: 2rem 0;
+            color: #4f578b;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .hero-grid { flex-direction: column; }
+            .navbar { flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+        }
+
+         .arrow {  
+           width: 15px;
+           border-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+           text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+              <a href="trial.html" class="arrow"> GO Back &#8592; </a>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                <span>neuroflow</span>
+            </div>
+            <div class="nav-links">
+                <a href="PSPD.html">Product</a>
+                <a href="PSPD.html">Solutions</a>
+                <a href="main.html">Pricing</a>
+                <a href="PSPD.html">Docs</a>
+                <a href="sign.html" class="btn-outline">Sign in</a>
+                <button class="btn-primary" onclick="document.querySelector('.ai-panel').scrollIntoView({behavior:'smooth'})">Get started</button>
+            </div>
+        </nav>
+
+        <!-- Hero + AI  -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="badge"><i class="fas fa-bolt" style="margin-right:6px;"></i> 3x faster teams, proven</div>
+                    <h1>Your AI co‑pilot for <span class="gradient-text">repetitive work</span> & insights</h1>
+                    <p class="hero-description">Neuroflow automates tasks, answers questions from your data, and helps your team move 3x faster — just ask.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item"><h3>74%</h3> <p>time saved</p></div>
+                        <div class="stat-item"><h3>3.2x</h3> <p>faster output</p></div>
+                        <div class="stat-item"><h3>1.2k+</h3> <p>teams</p></div>
+                    </div>
+                </div>
+                <!-- AI INTERACTIVE PANEL (functional) -->
+                <div class="ai-panel" id="ai-panel">
+                    <div class="ai-header">
+                        <div class="status-dot"></div>
+                        <span>Neuroflow · flow agent</span>
+                        <div class="ai-badge"><i class="far fa-clock" style="margin-right: 5px;"></i> realtime</div>
+                    </div>
+
+                    <!-- Chat messages container -->
+                    <div class="chat-window" id="chatWindow">
+                        <div class="messages" id="messageList">
+                            <!-- initial ai message -->
+                            <div class="message">
+                                <div class="avatar-ai"><i class="fas fa-robot"></i></div>
+                                <div class="bubble">👋 I'm Neuroflow. Ask me to automate a task, summarize, or generate insight.</div>
+                            </div>
+                        </div>
+                        <!-- typing indicator (hidden by default) -->
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <!-- input area -->
+                    <div class="input-area">
+                        <input type="text" id="userInput" placeholder="e.g. draft an email, analyze sales..." autocomplete="off">
+                        <button id="sendBtn"><i class="fas fa-arrow-up"></i></button>
+                    </div>
+
+                    <!-- suggestion chips (functional) -->
+                    <div class="suggestions">
+                        <span class="suggestion-chip" data-prompt="write a summary of q3 earnings">📊 Q3 summary</span>
+                        <span class="suggestion-chip" data-prompt="generate 3 insights from customer feedback">💡 feedback insights</span>
+                        <span class="suggestion-chip" data-prompt="draft a follow-up email to a lead">✉️ draft email</span>
+                        <span class="suggestion-chip" data-prompt="automate weekly report tasks">⚡ automate report</span>
+                    </div>
+
+                    <!-- dynamic insight banner (changes based on context) -->
+                    <div class="insight-banner" id="insightBanner">
+                        <i class="fas fa-chart-line"></i>
+                        <span id="bannerText">🔍 12 repetitive tasks detected — 3 could be fully automated</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (short) -->
+        <section class="features">
+            <h2>Designed to make your team <span class="gradient-text">3x faster</span></h2>
+            <div class="feature-grid">
+                <div class="feature-card"><i class="fas fa-bolt"></i><h3>Task automation</h3><p>Emails, data entry, scheduling – done in seconds.</p></div>
+                <div class="feature-card"><i class="fas fa-chart-pie"></i><h3>Instant insights</h3><p>Ask anything, get answers from your business data.</p></div>
+                <div class="feature-card"><i class="fas fa-arrows-spin"></i><h3>Workflow optimisation</h3><p>Neuroflow spots bottlenecks and speeds up processes.</p></div>
+                <div class="feature-card"><i class="fas fa-plug"></i><h3>Seamless integration</h3><p>Slack, Notion, Gmail, and 50+ other tools.</p></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© Neuroflow AI — move 3x faster · demo for concept</p>
+        </footer>
+    </div>
+
+    <!-- interactive JavaScript: fully functional AI simulation -->
+    <script>
+        (function() {
+            const messageList = document.getElementById('messageList');
+            const userInput = document.getElementById('userInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const typingIndicator = document.getElementById('typingIndicator');
+            const bannerText = document.getElementById('bannerText');
+            const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+            // dynamic banner rotation (changes based on tasks)
+            const bannerMessages = [
+                "🔍 12 repetitive tasks detected — 3 could be fully automated",
+                "⚡ Today's flow gain: 2.4 hours saved per person",
+                "📈 Insight: customer response time can be cut by 47%",
+                "🧠 3 high‑impact automations ready to deploy"
+            ];
+            let bannerIndex = 0;
+            setInterval(() => {
+                bannerIndex = (bannerIndex + 1) % bannerMessages.length;
+                bannerText.innerText = bannerMessages[bannerIndex];
+            }, 5000);
+
+            // helper to add message
+            function addMessage(text, sender = 'user') {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                if (sender === 'user') {
+                    messageDiv.classList.add('user-message');
+                    messageDiv.innerHTML = `
+                        <div class="avatar-user"><i class="fas fa-user"></i></div>
+                        <div class="bubble">${text}</div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="avatar-ai"><i class="fas fa-robot"></i></div>
+                        <div class="bubble">${text}</div>
+                    `;
+                }
+                messageList.appendChild(messageDiv);
+                // scroll to bottom
+                messageList.scrollTop = messageList.scrollHeight;
+            }
+
+            // simulate AI response (with typing indicator)
+            function simulateAIResponse(userMessage) {
+                // hide typing indicator after 'thinking'
+                // first show typing
+                typingIndicator.style.display = 'flex';
+                messageList.scrollTop = messageList.scrollHeight;
+
+                // disable input while waiting
+                userInput.disabled = true;
+                sendBtn.disabled = true;
+
+                // AI answer logic (professional answers that reflect the business)
+                setTimeout(() => {
+                    typingIndicator.style.display = 'none';
+                    let answer = "";
+
+                    const lowerMsg = userMessage.toLowerCase();
+
+                    // automated answers (realistic for neuroflow)
+                    if (lowerMsg.includes('email') || lowerMsg.includes('draft') && lowerMsg.includes('lead')) {
+                        answer = "✍️ Here's a draft follow-up for the lead:\n\nSubject: Quick check‑in\n\nHi [Name], just checking if you had any questions about our platform. Neuroflow automates repetitive tasks so your team can focus on closing deals. Happy to schedule a short demo!";
+                    }
+                    else if (lowerMsg.includes('summary') || lowerMsg.includes('q3') || lowerMsg.includes('earnings')) {
+                        answer = "📊 **Q3 summary insight**: Revenue up 18% YoY, operational costs reduced by 9% (automation contributed ~4%). Top opportunity: streamline client reporting – estimated 3.2h saved per week.";
+                    }
+                    else if (lowerMsg.includes('insight') || lowerMsg.includes('customer feedback')) {
+                        answer = "💡 **3 insights from feedback**: 1) Response time is key – automate initial replies. 2) Clients want faster status updates – use AI to draft. 3) 73% of repetitive questions can be answered instantly by Neuroflow.";
+                    }
+                    else if (lowerMsg.includes('automate') || lowerMsg.includes('report')) {
+                        answer = "⚡ I can automate your weekly report: gathering data, generating charts, and distributing it via Slack/email. Currently this takes ~2h – we can cut to 12min. Ready to enable?";
+                    }
+                    else if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
+                        answer = "👋 Hi there. I'm ready to automate tasks and extract insights. What repetitive work would you like to eliminate?";
+                    }
+                    else if (lowerMsg.includes('sales') || lowerMsg.includes('number')) {
+                        answer = "📈 Sales insight: You have 8 untouched leads from last week. Automated sequence could recover ~2–3 meetings. Shall I draft a sequence?";
+                    }
+                    else {
+                        // default helpful answer
+                        answer = "🧠 I can assist with drafting, summarising, automating tasks, or generating insights. For example: try 'write a follow-up' or 'analyze customer feedback'.";
+                    }
+
+                    addMessage(answer, 'ai');
+
+                    // re-enable input
+                    userInput.disabled = false;
+                    sendBtn.disabled = false;
+                    userInput.focus();
+
+                    // update banner occasionally as a bonus
+                    bannerText.innerText = bannerMessages[Math.floor(Math.random() * bannerMessages.length)];
+                }, 1200); // realistic delay
+            }
+
+            // send message handler
+            function handleSend() {
+                const text = userInput.value.trim();
+                if (text === '') return;
+
+                // disable fast double-send
+                if (sendBtn.disabled) return;
+
+                // add user message
+                addMessage(text, 'user');
+                userInput.value = '';
+
+                // get AI response
+                simulateAIResponse(text);
+            }
+
+            sendBtn.addEventListener('click', handleSend);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSend();
+                }
+            });
+
+            // suggestion chips
+            suggestionChips.forEach(chip => {
+                chip.addEventListener('click', (e) => {
+                    const prompt = chip.getAttribute('data-prompt');
+                    if (prompt && !sendBtn.disabled) {
+                        userInput.value = prompt;
+                        handleSend();
+                    }
+                });
+            });
+
+            // ensure initial focus
+            userInput.focus();
+
+            // simulate proactive message after 5 seconds (optional, but shows flow)
+            setTimeout(() => {
+                // only if no messages beyond first
+                if (messageList.children.length <= 1) {
+                    addMessage("Noticed you're exploring. I can instantly generate an insight from your last 100 customer emails – try clicking 'feedback insights'", 'ai');
+                }
+            }, 7000);
+        })();
+
+       
+// This adds REAL AI capabilities in browser!
+let classifier;
+
+async function loadSentimentAI() {
+    classifier = await pipeline('sentiment-analysis');
+}
+
+// Analyze sentiment of user messages (runs in browser)
+async function analyzeSentiment(text) {
+    if (!classifier) await loadSentimentAI();
+    const result = await classifier(text);
+    return result;
+}
+
+// Generate embeddings (vector representations)
+async function getEmbeddings(text) {
+    const extractor = await pipeline('feature-extraction');
+    const result = await extractor(text);
+    return result;
+}
+
+    </script>
+</body>
+</html>

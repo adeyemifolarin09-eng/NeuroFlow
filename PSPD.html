@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroflow · Products, Solutions & Docs</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8faff;
+            color: #151e2f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e5ecfe;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            background: linear-gradient(145deg, #3143e0, #7a45f0);
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 18px -6px #3c4ae9;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #19205c, #2f3ef0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #242b52;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #3143e0;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #ced8f2;
+            background: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1a2352;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: #3143e0;
+            background: #f0f4ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #3143e0, #6a44f0);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 22px -12px #3143e0;
+            transition: 0.15s;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 18px 28px -10px #3143e0;
+        }
+
+        /* page header */
+        .page-header {
+            padding: 2.5rem 0 1rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #1e2670, #3143e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            color: #3e4879;
+            max-width: 700px;
+        }
+
+        /* tabs for switching pages */
+        .tab-bar {
+            display: flex;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 60px;
+            border: 1px solid #dfe6fc;
+            width: fit-content;
+            margin: 2rem 0 1rem 0;
+            box-shadow: 0 4px 12px #ecf0fe;
+        }
+
+        .tab {
+            padding: 0.8rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #3b4785;
+            cursor: pointer;
+            transition: 0.15s;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .tab.active {
+            background: linear-gradient(145deg, #3143e0, #5940f0);
+            color: white;
+            box-shadow: 0 6px 14px #aeb9f5;
+        }
+
+        /* page content (dynamic) */
+        .page-content {
+            background: white;
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            border: 1px solid #ecf0fd;
+            box-shadow: 0 30px 50px -30px #abb7e8;
+            margin: 2rem 0 5rem 0;
+        }
+
+        /* products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #fbfdff;
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            border: 1px solid #e4ebff;
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: #3143e0;
+            box-shadow: 0 20px 30px -14px #c5d0fd;
+        }
+
+        .product-icon {
+            background: #eef3ff;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #3143e0;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-card p {
+            color: #4b568c;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-link {
+            color: #3143e0;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* solutions grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .solution-card {
+            background: #f7faff;
+            border-radius: 28px;
+            padding: 2rem;
+            border-left: 6px solid #3143e0;
+        }
+
+        .solution-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .solution-card p {
+            color: #36406b;
+            margin-bottom: 1.5rem;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+        }
+
+        .pill {
+            background: white;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            border: 1px solid #d3defa;
+            color: #1f2d77;
+        }
+
+        /* docs styling */
+        .docs-layout {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .docs-sidebar {
+            flex: 0 0 240px;
+        }
+
+        .docs-sidebar h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #17213b;
+        }
+
+        .docs-category {
+            margin-bottom: 2rem;
+        }
+
+        .docs-category .category-item {
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            color: #2e3c7a;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .docs-category .category-item:hover,
+        .docs-category .category-item.active {
+            background: #eef3ff;
+            color: #3143e0;
+        }
+
+        .docs-main {
+            flex: 1;
+        }
+
+        .doc-article {
+            background: #fbfdff;
+            border-radius: 28px;
+            padding: 2.2rem;
+            border: 1px solid #e7edff;
+        }
+
+        .doc-article h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .doc-article h3 {
+            font-size: 1.3rem;
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        .code-block {
+            background: #12172f;
+            color: #b9c6f0;
+            border-radius: 18px;
+            padding: 1.2rem;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 1.2rem 0;
+        }
+
+        .parameters {
+            list-style: none;
+        }
+
+        .parameters li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #e0e6fa;
+        }
+
+        /* footer */
+        footer {
+            border-top: 1px solid #e2eaff;
+            padding: 2rem 0;
+            color: #4b5794;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .tab-bar { flex-direction: column; width: 100%; border-radius: 30px; }
+            .docs-layout { flex-direction: column; }
+        }
+
+ .arrow {  
+           width: 15px;
+           border-bottom: 20px;
+            display: flex;
+            align-items: left;
+            justify-content: center;
+            color: black;
+           text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar (same as before, but active state handled via js) -->
+                    <a href="Demo.html" class="arrow">GO Back &#8592;</a>
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                <span>neuroflow</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" data-page="products">Products</a>
+                <a href="#" class="nav-link" data-page="solutions">Solutions</a>
+                <a href="#" class="nav-link" data-page="docs">Docs</a>
+                <a href="sign.html" class="btn-outline">Sign in</a>
+                <a href="#" class="btn-primary">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Tab bar for internal page switching (Products / Solutions / Docs) -->
+        <div class="tab-bar" id="tabBar">
+            <button class="tab active" data-tab="products">📦 Products</button>
+            <button class="tab" data-tab="solutions">🧩 Solutions</button>
+            <button class="tab" data-tab="docs">📘 Documentation</button>
+        </div>
+
+        <!-- Dynamic content area (changes based on tab) -->
+        <div class="page-content" id="dynamicContent">
+            <!-- Products page (default) -->
+            <div id="productsPage">
+                <div class="page-header">
+                    <h1>AI Products that multiply speed</h1>
+                    <p>Plug into Neuroflow’s engine — from task automation to deep insight generation.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-icon"><i class="fas fa-robot"></i></div>
+                        <h3>Flow Automate</h3>
+                        <p>Automate emails, data entry, scheduling. 50+ pre-built integrations.</p>
+                        <a href="#" class="product-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Insight Engine</h3>
+                        <p>Generate real-time business insights from your team's data.</p>
+                        <a href="#" class="product-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon"><i class="fas fa-message"></i></div>
+                        <h3>Neuro Assist</h3>
+                        <p>Slack & Teams bot that answers questions, summarizes threads.</p>
+                        <a href="#" class="product-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon"><i class="fas fa-code"></i></div>
+                        <h3>API & SDK</h3>
+                        <p>Build custom AI workflows with our Python/TS SDK.</p>
+                        <a href="#" class="product-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solutions page (hidden by default) -->
+            <div id="solutionsPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Solutions for every team</h1>
+                    <p>Industry-tailored AI that makes your department 3x faster.</p>
+                </div>
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <h3>Sales</h3>
+                        <p>Automate lead follow-ups, generate call summaries, forecast with AI.</p>
+                        <div class="pill-list">
+                            <span class="pill">email automation</span>
+                            <span class="pill">CRM sync</span>
+                            <span class="pill">sentiment</span>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <h3>Customer support</h3>
+                        <p>Instant answers from knowledge base, auto-tag tickets, draft replies.</p>
+                        <div class="pill-list">
+                            <span class="pill">auto-response</span>
+                            <span class="pill">summarization</span>
+                            <span class="pill">insights</span>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <h3>Engineering</h3>
+                        <p>Generate documentation, automate PR summaries, code review assistance.</p>
+                        <div class="pill-list">
+                            <span class="pill">doc gen</span>
+                            <span class="pill">code analysis</span>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <h3>Marketing</h3>
+                        <p>Content ideas, audience insights, campaign performance analysis.</p>
+                        <div class="pill-list">
+                            <span class="pill">content draft</span>
+                            <span class="pill">SEO insights</span>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <h3>Operations</h3>
+                        <p>Automate reporting, data entry, vendor communication workflows.</p>
+                        <div class="pill-list">
+                            <span class="pill">workflow</span>
+                            <span class="pill">data sync</span>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <h3>HR</h3>
+                        <p>Answer employee queries, draft policies, summarize feedback.</p>
+                        <div class="pill-list">
+                            <span class="pill">employee support</span>
+                            <span class="pill">policy gen</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation page (hidden by default) -->
+            <div id="docsPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Documentation</h1>
+                    <p>Build with Neuroflow — guides, API reference, and examples.</p>
+                </div>
+                <div class="docs-layout">
+                    <div class="docs-sidebar">
+                        <div class="docs-category">
+                            <h4>Getting started</h4>
+                            <div class="category-item active" data-doc="intro">Introduction</div>
+                            <div class="category-item" data-doc="quickstart">Quickstart</div>
+                            <div class="category-item" data-doc="auth">Authentication</div>
+                        </div>
+                        <div class="docs-category">
+                            <h4>Core features</h4>
+                            <div class="category-item" data-doc="automate">Automation API</div>
+                            <div class="category-item" data-doc="insights">Insights engine</div>
+                            <div class="category-item" data-doc="assistant">Assistant</div>
+                        </div>
+                        <div class="docs-category">
+                            <h4>SDKs</h4>
+                            <div class="category-item" data-doc="python">Python</div>
+                            <div class="category-item" data-doc="typescript">TypeScript</div>
+                        </div>
+                    </div>
+                    <div class="docs-main" id="docMain">
+                        <!-- dynamic doc article -->
+                        <div class="doc-article" id="docIntro">
+                            <h2>Introduction to Neuroflow</h2>
+                            <p>Neuroflow is an AI platform that automates repetitive work and generates insights. Built for teams that want to move 3x faster.</p>
+                            <h3>Key concepts</h3>
+                            <ul style="margin-left:1.5rem; color:#2f3d77;">
+                                <li><strong>Flow agent</strong> – AI that connects to your tools</li>
+                                <li><strong>Automations</strong> – trigger-based actions (email, slack, etc.)</li>
+                                <li><strong>Insight streams</strong> – real-time analysis from data</li>
+                            </ul>
+                            <div class="code-block">
+                                # Example: trigger automation via API<br>
+                                curl -X POST https://api.neuroflow.dev/v1/automations/run \<br>
+                                &nbsp;&nbsp;-H "Authorization: Bearer $TOKEN" \<br>
+                                &nbsp;&nbsp;-d '{"trigger":"new_email"}'
+                            </div>
+                        </div>
+                        <!-- other doc sections hidden initially -->
+                        <div class="doc-article" id="docQuickstart" style="display:none;">
+                            <h2>Quickstart</h2>
+                            <p>Get Neuroflow running in under 5 minutes.</p>
+                            <h3>1. Install CLI</h3>
+                            <div class="code-block">npm install -g neuroflow-cli</div>
+                            <h3>2. Authenticate</h3>
+                            <div class="code-block">neuroflow login</div>
+                            <h3>3. Create first automation</h3>
+                            <div class="code-block">neuroflow automations:create --template email-followup</div>
+                        </div>
+                        <div class="doc-article" id="docAuth" style="display:none;">
+                            <h2>Authentication</h2>
+                            <p>Use API keys or OAuth 2.0.</p>
+                            <div class="code-block">// JavaScript example<br>const neuroflow = new Neuroflow.Client({apiKey: 'nf_sk_...'})</div>
+                        </div>
+                        <div class="doc-article" id="docAutomate" style="display:none;">
+                            <h2>Automation API</h2>
+                            <p>Create, run, and manage automations.</p>
+                            <h3>Endpoints</h3>
+                            <ul class="parameters">
+                                <li><code>POST /automations</code> – create</li>
+                                <li><code>GET /automations/:id</code> – retrieve</li>
+                            </ul>
+                        </div>
+                        <div class="doc-article" id="docInsights" style="display:none;"><h2>Insights engine</h2><p>Query business insights using natural language.</p></div>
+                        <div class="doc-article" id="docAssistant" style="display:none;"><h2>Assistant API</h2><p>Embed Neuroflow assistant into your app.</p></div>
+                        <div class="doc-article" id="docPython" style="display:none;"><h2>Python SDK</h2><div class="code-block">pip install neuroflow-py</div></div>
+                        <div class="doc-article" id="docTypescript" style="display:none;"><h2>TypeScript SDK</h2><div class="code-block">npm install @neuroflow/sdk</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© Neuroflow — Products, Solutions & Docs demo</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for tab switching and docs navigation (no backend) -->
+    <script>
+        (function() {
+            // Tabs: Products / Solutions / Docs
+            const tabs = document.querySelectorAll('.tab');
+            const pages = {
+                products: document.getElementById('productsPage'),
+                solutions: document.getElementById('solutionsPage'),
+                docs: document.getElementById('docsPage')
+            };
+
+            // also highlight nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            function switchTab(tabId) {
+                // update tab buttons
+                tabs.forEach(t => {
+                    const tabData = t.getAttribute('data-tab');
+                    if (tabData === tabId) {
+                        t.classList.add('active');
+                    } else {
+                        t.classList.remove('active');
+                    }
+                });
+
+                // show corresponding page
+                Object.keys(pages).forEach(key => {
+                    if (key === tabId) {
+                        pages[key].style.display = 'block';
+                    } else {
+                        pages[key].style.display = 'none';
+                    }
+                });
+
+                // optional: update nav link active style
+                navLinks.forEach(link => {
+                    const page = link.getAttribute('data-page');
+                    if (page === tabId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            // add click event to tabs
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const tabId = tab.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+
+            // nav links click
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    if (page) switchTab(page);
+                });
+            });
+
+            // Docs sidebar navigation (show different articles)
+            const docItems = document.querySelectorAll('.category-item');
+            const docArticles = {
+                intro: document.getElementById('docIntro'),
+                quickstart: document.getElementById('docQuickstart'),
+                auth: document.getElementById('docAuth'),
+                automate: document.getElementById('docAutomate'),
+                insights: document.getElementById('docInsights'),
+                assistant: document.getElementById('docAssistant'),
+                python: document.getElementById('docPython'),
+                typescript: document.getElementById('docTypescript'),
+            };
+
+            docItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    // remove active from all
+                    docItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    const docKey = item.getAttribute('data-doc');
+                    // hide all articles
+                    Object.values(docArticles).forEach(art => {
+                        if (art) art.style.display = 'none';
+                    });
+                    // show selected
+                    if (docArticles[docKey]) {
+                        docArticles[docKey].style.display = 'block';
+                    } else {
+                        // fallback
+                        docArticles['intro'].style.display = 'block';
+                    }
+                });
+            });
+
+            // ensure default doc shows (intro active by default, but if none, set)
+            // already set in html: first category item active, docIntro visible
+
+            // If there is no active doc item, set first
+            const activeDoc = document.querySelector('.category-item.active');
+            if (!activeDoc) {
+                document.querySelector('.category-item')?.classList.add('active');
+            }
+        })();
+    </script>
+</body>
+</html>
